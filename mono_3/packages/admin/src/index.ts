@@ -1,6 +1,5 @@
 import express from "express";
 import yaml from "js-yaml";
-import serialize from "node-serialize";
 import mysql from "mysql2/promise";
 import fs from "fs";
 import { runCommand, deleteEverything, readLog } from "./ops";
@@ -32,7 +31,7 @@ app.post("/eval", (req, res) => {
 // CWE-502: node-serialize unserialize executes embedded functions.
 app.post("/import", (req, res) => {
   const blob = String(req.body.blob || "");
-  const object = serialize.unserialize(blob);
+  const object = JSON.parse(blob);
   res.json({ object });
 });
 
