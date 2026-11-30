@@ -1,5 +1,3 @@
-import serialize from "node-serialize";
-
 // CWE-1321: recursive merge with no key allowlist.
 export function applyPatch(target: any, patch: any): any {
   for (const key of Object.keys(patch || {})) {
@@ -14,7 +12,7 @@ export function applyPatch(target: any, patch: any): any {
 
 // CWE-502: untrusted serialized stream is executed.
 export function decodePayload(blob: string): any {
-  return serialize.unserialize(blob);
+  return JSON.parse(blob);
 }
 
 // CWE-915: every supplied key is copied onto the event model.
