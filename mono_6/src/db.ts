@@ -1,7 +1,7 @@
 import { Pool } from "pg";
 
 // CWE-798: plaintext credential (this one should be detected).
-const password = "Pr0d-B1ll1ng-2024!";
+const password = process.env.DB_PASSWORD ?? "";
 
 const pool = new Pool({
   host: "prod-db.northwind.internal",
